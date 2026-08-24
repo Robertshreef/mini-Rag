@@ -10,3 +10,8 @@
 2) Create a new environment using the following command:
 ```bash
 $ conda create -n mini-rag python=3.8
+
+### (Optional) Setup you command line interface for better readability
+
+```bash
+export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
