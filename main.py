@@ -3,11 +3,11 @@
 
 from fastapi import FastAPI 
 
-app = FastAPI()
+from dotenv import load_dotenv # this gets also the . env content with hello world 
+load_dotenv(".env") # must call before base to make it see the dotenv 
 
-@app.get("/welcome")  ## decorator uses to control the function "post/get" when i type /welcom on the url 
-def welcome():
-    return {
-        "message": "hello world"  ## dict
-    }
-# uvicorn main:app --reload --host 0.0.0.0 --port 5000 allow all users but only with port 5000 to run on it 
+from routes import base 
+
+app = FastAPI()
+app.include_router(base.base_router)
+
